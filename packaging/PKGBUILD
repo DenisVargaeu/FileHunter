@@ -1,0 +1,28 @@
+# Maintainer: FileHunter Contributors
+pkgname=filehunter
+pkgver=1.1.0
+pkgrel=1
+pkgdesc="High-performance multithreaded CLI file search engine"
+arch=('x86_64' 'aarch64')
+url="https://github.com/DenisVargaeu/FileHunter"
+license=('MIT')
+depends=('gcc-libs')
+makedepends=('cmake' 'gcc')
+options=('!debug' '!lto')
+
+build() {
+    cmake -S "${startdir}/.." -B "${srcdir}/build" \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build "${srcdir}/build" -j"$(nproc)"
+}
+
+check() {
+    ctest --test-dir "${srcdir}/build" --output-on-failure
+}
+
+package() {
+    DESTDIR="${pkgdir}" cmake --install "${srcdir}/build"
+    install -Dm644 "${startdir}/../LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+    install -Dm644 "${startdir}/../README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+}

@@ -1,0 +1,15 @@
+build/
+cmake-build-*/
+compile_commands.json
+.cache/
+.vscode/
+.idea/
+*.o
+*.a
+*.so
+*.out
+/filehunter
+packaging/src/
+packaging/pkg/
+packaging/*.pkg.tar.*
+.kdenlive-mcp/
